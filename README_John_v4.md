@@ -19,9 +19,11 @@ v3의 네 키보드 레이어와 탭/홀드 동작을 유지하고 내장 트랙
 
 ## 감도 수정
 
-`config/trackball.dtsi` 위쪽의 CROSSES_LEFT_CPI / CROSSES_RIGHT_CPI가 센서 감도입니다.
-CROSSES_SCROLL_DIVISOR는 스크롤량을 나누는 값입니다. 현재 2이며 숫자가 커지면 스크롤이 느려집니다.
-이 값들을 바꾸려면 해당 쪽 펌웨어를 다시 빌드하고 플래싱해야 합니다.
+센서 CPI는 원본 보드 모듈의 crosses_left.overlay(600) / crosses_right.overlay(800)를 유지합니다.
+스크롤량 1/2도 원본의 왼쪽 입력 처리에서 유지합니다.
+`config/trackball.dtsi`에는 왼쪽 입력을 받는 리스너의 가로 스크롤 반전 설정을 넣었습니다.
+필요하면 이 파일에서 커서용 zip_xy_scaler 또는 스크롤용 zip_scroll_scaler를 추가해
+센서 CPI와 별도로 이동량 배율을 조정할 수 있습니다. 수정 후 다시 빌드하고 플래싱해야 합니다.
 실시간 DPI 변경 키는 추가하지 않았습니다.
 
 ## 적용

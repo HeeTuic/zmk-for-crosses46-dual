@@ -1,30 +1,17 @@
 /* Crosses46 dual trackballs. Included by crosses.keymap.
- * Sensor nodes and processors come from HeeTuic/cb-zmk-keebs.
- * Keep the original sensor orientation, power settings and report limiter.
+ * The shield keeps the original left 600 CPI / scroll 1:2 and right 800 CPI.
+ * Both listener nodes exist on both halves, but only the right central enables
+ * them. Apply the horizontal inversion to the received LEFT scroll stream.
+ * Do not guard devicetree overrides with CONFIG_SHIELD_*: those Kconfig
+ * symbols are resolved after the devicetree preprocessing stage.
  */
 #include <dt-bindings/zmk/input_transform.h>
 
-#define CROSSES_LEFT_CPI 600
-#define CROSSES_RIGHT_CPI 800
-#define CROSSES_SCROLL_DIVISOR 2
-
-#if defined(CONFIG_SHIELD_CROSSES_LEFT)
-
-&trackball_peripheral {
-    cpi = <CROSSES_LEFT_CPI>;
+&trackball_peripheral_listener {
+    input-processors = <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
 };
 
-&trackball_peripheral_split {
-    input-processors = <&zip_xy_to_scroll_mapper>,
-                       <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
-                       <&zip_scroll_scaler 1 CROSSES_SCROLL_DIVISOR>,
-                       <&zip_ble_report_rate_limit>;
+/* Keep the right cursor's original report limiter and movement direction. */
+&trackball_central_listener {
+    input-processors = <&zip_ble_report_rate_limit>;
 };
-
-#elif defined(CONFIG_SHIELD_CROSSES_RIGHT)
-
-&trackball_central {
-    cpi = <CROSSES_RIGHT_CPI>;
-};
-
-#endif
