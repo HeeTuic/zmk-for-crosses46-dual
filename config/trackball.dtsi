@@ -1,0 +1,30 @@
+/* Crosses46 dual trackballs. Included by crosses.keymap.
+ * Sensor nodes and processors come from HeeTuic/cb-zmk-keebs.
+ * Keep the original sensor orientation, power settings and report limiter.
+ */
+#include <dt-bindings/zmk/input_transform.h>
+
+#define CROSSES_LEFT_CPI 600
+#define CROSSES_RIGHT_CPI 800
+#define CROSSES_SCROLL_DIVISOR 2
+
+#if defined(CONFIG_SHIELD_CROSSES_LEFT)
+
+&trackball_peripheral {
+    cpi = <CROSSES_LEFT_CPI>;
+};
+
+&trackball_peripheral_split {
+    input-processors = <&zip_xy_to_scroll_mapper>,
+                       <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
+                       <&zip_scroll_scaler 1 CROSSES_SCROLL_DIVISOR>,
+                       <&zip_ble_report_rate_limit>;
+};
+
+#elif defined(CONFIG_SHIELD_CROSSES_RIGHT)
+
+&trackball_central {
+    cpi = <CROSSES_RIGHT_CPI>;
+};
+
+#endif
